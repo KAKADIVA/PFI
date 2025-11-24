@@ -9,8 +9,9 @@
 <body>
   <main class="container">
     <div class="card">
+      <!-- Painel de alternância entre login e cadastro -->
       <div class="switch-panel">
-          <div class="logo">AutKids</div>
+          <div class="logo">AutKids</div> <!-- Logo -->
           <div class="text">
               <h2>Bem-vindo de volta!</h2>
               <p>Entre na sua conta para continuar sua jornada conosco.</p>
@@ -24,8 +25,9 @@
           </div>
       </div>
 
+      <!-- Área dos formulários -->
       <div class="forms">
-        <!-- Login -->
+        <!-- Formulário de Login -->
         <form id="login-form" class="form active" novalidate>
           <h3>Fazer Login</h3>
           <div class="input-group">
@@ -39,7 +41,7 @@
           <button type="submit" class="btn primary">Entrar</button>
         </form>
 
-        <!-- Register -->
+        <!-- Formulário de Cadastro -->
         <form id="register-form" class="form" novalidate>
           <h3>Criar Conta</h3>
           <div class="input-group">
@@ -55,12 +57,13 @@
             <input id="reg-pass" type="password" required placeholder="Crie uma senha segura (mínimo 6 caracteres)" />
           </div>
 
-          <!-- CHECKBOX CORRIGIDO -->
+          <!-- Checkbox para identificar profissionais -->
           <div class="input-group checkbox">
             <input type="checkbox" id="is-professional" />
             <label for="is-professional">Sou profissional da área</label>
           </div>
 
+          <!-- Campos extras para profissionais (inicialmente escondidos) -->
           <div id="prof-fields" style="display:none;">
             <div class="input-group">
               <label for="reg-doc">Documento profissional</label>
@@ -73,7 +76,6 @@
           </div>
 
           <button type="submit" class="btn primary">Cadastrar</button>
-          <!-- BOTÃO DE MUDAR SENHA REMOVIDO -->
         </form>
       </div>
     </div>

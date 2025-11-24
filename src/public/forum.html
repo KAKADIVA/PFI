@@ -9,27 +9,29 @@
 <body>
   <header>
     <h1 class="page-title">AutKids - Fórum</h1>
-    <button class="logout-btn" onclick="logout()">Sair</button>
+    <button class="logout-btn" onclick="logout()">Sair</button> <!-- Botão de logout -->
   </header>
 
   <div class="container">
-    <h2 id="boasVindas"></h2>
+    <h2 id="boasVindas"></h2> <!-- Local para boas-vindas dinâmica -->
     
+    <!-- Área para fazer perguntas -->
     <div class="question-area">
       <textarea id="perguntaInput" placeholder="Escreva sua pergunta..."></textarea>
       
-      <!-- ÁREA DE ANEXOS -->
+      <!-- Área de anexos -->
       <div class="anexo-area">
         <input type="file" id="anexoPergunta" accept="image/*,.pdf,.doc,.docx" style="display: none;">
         <button type="button" onclick="document.getElementById('anexoPergunta').click()" class="btn-anexo">
           📎 Anexar Arquivo
         </button>
-        <div id="previewAnexo" class="preview-anexo"></div>
+        <div id="previewAnexo" class="preview-anexo"></div> <!-- Preview do anexo -->
       </div>
       
       <button onclick="enviarPergunta()">Enviar Pergunta</button>
     </div>
 
+    <!-- Lista de perguntas (carregada dinamicamente) -->
     <div id="listaPerguntas"></div>
   </div>
 

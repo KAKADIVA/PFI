@@ -1,148 +1,167 @@
+/* Reset universal para garantir consistência entre navegadores */
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* Inclui padding e border no cálculo de width/height */
 }
 
+/* Estilos principais do corpo da página do fórum */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte moderna e legível */
+    /* Gradiente de fundo com cores suaves e acolhedoras */
     background: linear-gradient(135deg, #F0F9FF, #FAF5FF, #FEFCE8);
     margin: 0;
     padding: 0;
-    min-height: 100vh;
-    color: #1F2937;
+    min-height: 100vh; /* Garante que ocupe pelo menos a altura total da tela */
+    color: #1F2937; /* Cor do texto principal */
 }
 
+/* Cabeçalho da página do fórum */
 header {
-    background: linear-gradient(135deg, #8B5CF6, #0EA5E9, #F59E0B);
+    background: linear-gradient(135deg, #8B5CF6, #0EA5E9, #F59E0B); /* Gradiente colorido */
     color: white;
     padding: 20px;
     text-align: center;
-    position: relative;
-    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    position: relative; /* Para posicionar o botão de logout absolutamente */
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); /* Sombra suave */
 }
 
+/* Container principal que centraliza o conteúdo */
 .container {
-    max-width: 800px;
-    margin: 30px auto;
+    max-width: 800px; /* Largura máxima para boa legibilidade */
+    margin: 30px auto; /* Centraliza horizontalmente */
     background: white;
     padding: 30px;
     border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
-    border: 2px solid #8B5CF6;
-    width: calc(100% - 40px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2); /* Sombra com cor temática */
+    border: 2px solid #8B5CF6; /* Borda colorida */
+    width: calc(100% - 40px); /* Largura responsiva com margens */
 }
 
+/* Títulos secundários */
 h2 {
-    color: #0EA5E9;
+    color: #0EA5E9; /* Cor azul para destaque */
     margin-bottom: 15px;
     font-weight: 700;
     font-size: 24px;
 }
 
+/* Área para escrever perguntas */
 .question-area {
-    background: #F8FAFC;
+    background: #F8FAFC; /* Fundo cinza muito claro */
     padding: 20px;
     border-radius: 15px;
-    border: 2px solid #E2E8F0;
+    border: 2px solid #E2E8F0; /* Borda sutil */
     margin-bottom: 25px;
 }
 
+/* Campo de texto para perguntas */
 textarea {
     width: 100%;
     height: 120px;
-    border: 2px solid #D1D5DB;
+    border: 2px solid #D1D5DB; /* Borda cinza padrão */
     border-radius: 12px;
     padding: 15px;
     margin-bottom: 15px;
-    resize: none;
-    font-family: inherit;
-    transition: all 0.3s ease;
+    resize: none; /* Impede redimensionamento pelo usuário */
+    font-family: inherit; /* Herda a fonte do body */
+    transition: all 0.3s ease; /* Transição suave para foco */
     color: #1F2937;
     font-weight: 500;
     font-size: 15px;
     display: block;
 }
 
+/* Estilo quando o textarea está em foco */
 textarea:focus {
-    outline: none;
-    border-color: #8B5CF6;
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
-    background: white;
+    outline: none; /* Remove outline padrão */
+    border-color: #8B5CF6; /* Borda roxa */
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2); /* Sombra de foco */
+    background: white; /* Fundo branco puro */
 }
 
+/* Placeholder do textarea */
 textarea::placeholder {
-    color: #6B7280;
+    color: #6B7280; /* Cinza para texto de placeholder */
     font-weight: 500;
 }
 
+/* Estilos base para botões */
 button {
-    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED); /* Gradiente roxo */
     color: white;
     border: none;
     padding: 12px 24px;
     border-radius: 12px;
     cursor: pointer;
     font-weight: 700;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    transition: all 0.3s ease; /* Transição suave para hover */
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); /* Sombra */
     font-size: 15px;
     display: block;
     width: 100%;
-    max-width: 200px;
-    margin: 0 auto;
+    max-width: 200px; /* Largura máxima para não ficar muito largo */
+    margin: 0 auto; /* Centraliza horizontalmente */
 }
 
+/* Efeito hover nos botões */
 button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
-    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    transform: translateY(-2px); /* Efeito de levitação */
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4); /* Sombra mais intensa */
+    background: linear-gradient(135deg, #7C3AED, #6D28D9); /* Gradiente mais escuro */
 }
 
+/* Botão de logout com posicionamento específico */
 .logout-btn {
-    background: linear-gradient(135deg, #EF4444, #DC2626);
-    position: absolute;
+    background: linear-gradient(135deg, #EF4444, #DC2626); /* Gradiente vermelho */
+    position: absolute; /* Posiciona absolutamente no header */
     right: 20px;
     top: 15px;
     font-weight: 700;
-    width: auto;
+    width: auto; /* Largura automática (não 100%) */
     display: inline-block;
-    margin: 0;
+    margin: 0; /* Remove margem automática */
 }
 
+/* Hover do botão de logout */
 .logout-btn:hover {
-    background: linear-gradient(135deg, #DC2626, #B91C1C);
+    background: linear-gradient(135deg, #DC2626, #B91C1C); /* Gradiente vermelho mais escuro */
 }
 
+/* Estilo para cada pergunta individual */
 .pergunta {
-    background: #FEF3C7;
-    border: 2px solid #F59E0B;
+    background: #FEF3C7; /* Fundo amarelo claro */
+    border: 2px solid #F59E0B; /* Borda laranja */
     border-radius: 15px;
     padding: 20px;
     margin-top: 20px;
-    transition: all 0.3s ease;
-    word-wrap: break-word;
+    transition: all 0.3s ease; /* Transição suave para hover */
+    word-wrap: break-word; /* Quebra palavras longas */
 }
 
+/* Efeito hover nas perguntas */
 .pergunta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+    transform: translateY(-2px); /* Levitação sutil */
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3); /* Sombra laranja */
 }
 
+/* Estilo para o nome do autor da pergunta */
 .autor {
     font-weight: 700;
-    color: #0EA5E9;
+    color: #0EA5E9; /* Azul para destaque */
     margin-bottom: 10px;
     font-size: 16px;
 }
 
+/* Estilo para cada resposta individual */
 .resposta {
-    background: #E0F2FE;
-    border-left: 4px solid #0EA5E9;
+    background: #E0F2FE; /* Fundo azul claro */
+    border-left: 4px solid #0EA5E9; /* Borda lateral azul */
     padding: 15px;
     border-radius: 12px;
     margin-top: 12px;
-    word-wrap: break-word;
+    word-wrap: break-word; /* Quebra palavras longas */
 }
 
+/* Estilo para o nome do autor da resposta */
 .resposta-autor {
     font-weight: 700;
     color: #0EA5E9;
@@ -150,13 +169,15 @@ button:hover {
     font-size: 14px;
 }
 
+/* Parágrafos dentro de respostas */
 .resposta p {
     color: #1F2937;
     font-weight: 500;
     margin: 0;
-    line-height: 1.5;
+    line-height: 1.5; /* Altura de linha para melhor legibilidade */
 }
 
+/* Parágrafos dentro de perguntas */
 .pergunta p {
     color: #1F2937;
     font-weight: 500;
@@ -165,31 +186,35 @@ button:hover {
     word-wrap: break-word;
 }
 
+/* Texto em negrito dentro de perguntas */
 .pergunta strong {
     color: #1F2937;
     font-weight: 600;
 }
 
+/* Badge para identificar profissionais */
 .profissional-badge {
-    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    background: linear-gradient(135deg, #0EA5E9, #0284C7); /* Gradiente azul */
     color: white;
     padding: 4px 12px;
-    border-radius: 20px;
+    border-radius: 20px; /* Bordas completamente arredondadas */
     font-size: 11px;
     margin-left: 10px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    text-transform: uppercase; /* Texto em maiúsculas */
+    letter-spacing: 0.5px; /* Espaçamento entre letras */
 }
 
+/* Título da página */
 .page-title {
     margin: 0;
     font-size: 28px;
     font-weight: 800;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Sombra de texto para contraste */
     color: #FFFFFF;
 }
 
+/* Mensagem de boas-vindas */
 #boasVindas {
     color: #0EA5E9;
     font-weight: 700;
@@ -198,6 +223,7 @@ button:hover {
     text-align: center;
 }
 
+/* Estilo para texto em itálico (mensagens informativas) */
 .pergunta p[style*="italic"] {
     color: #6B7280 !important;
     font-weight: 600 !important;
@@ -205,11 +231,12 @@ button:hover {
     background: #F3F4F6;
     padding: 10px;
     border-radius: 8px;
-    border-left: 4px solid #9CA3AF;
+    border-left: 4px solid #9CA3AF; /* Borda lateral cinza */
     margin: 10px 0 0 0 !important;
     text-align: center;
 }
 
+/* Botões dentro de perguntas (não ocupam largura total) */
 .pergunta button {
     width: auto;
     max-width: none;
@@ -218,13 +245,16 @@ button:hover {
 }
 
 /* === ANEXOS (FÓRUM) === */
+
+/* Área de anexos */
 .anexo-area {
     margin: 10px 0;
 }
 
+/* Botão para anexar arquivos */
 .btn-anexo {
     background: #F3F4F6;
-    border: 2px dashed #D1D5DB;
+    border: 2px dashed #D1D5DB; /* Borda tracejada */
     padding: 12px 20px;
     border-radius: 12px;
     cursor: pointer;
@@ -236,75 +266,87 @@ button:hover {
     text-align: center;
 }
 
+/* Hover no botão de anexo */
 .btn-anexo:hover {
     background: #E5E7EB;
-    border-color: #8B5CF6;
+    border-color: #8B5CF6; /* Borda roxa no hover */
 }
 
+/* Área de preview do anexo (inicialmente escondida) */
 .preview-anexo {
     margin-top: 10px;
     display: none;
 }
 
+/* Container para preview individual de arquivo */
 .arquivo-preview {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #E0F2FE;
+    background: #E0F2FE; /* Fundo azul claro */
     padding: 12px 16px;
     border-radius: 10px;
-    border-left: 4px solid #0EA5E9;
+    border-left: 4px solid #0EA5E9; /* Borda lateral azul */
     margin-bottom: 8px;
 }
 
+/* Informações do arquivo */
 .arquivo-info {
-    flex: 1;
+    flex: 1; /* Ocupa espaço disponível */
 }
 
+/* Nome do arquivo */
 .arquivo-nome {
     font-weight: 600;
     color: #1F2937;
     font-size: 14px;
 }
 
+/* Tamanho do arquivo */
 .arquivo-tamanho {
     color: #6B7280;
     font-size: 12px;
 }
 
+/* Botão para remover arquivo */
 .remover-arquivo {
     background: none;
     border: none;
-    color: #EF4444;
+    color: #EF4444; /* Vermelho para ação destrutiva */
     cursor: pointer;
     font-size: 16px;
     padding: 4px;
 }
 
 /* === EXIBIÇÃO DE ANEXOS NAS PERGUNTAS === */
+
+/* Container para anexos nas perguntas */
 .anexo-pergunta {
     margin: 10px 0;
     padding: 10px;
     background: #F3F4F6;
     border-radius: 8px;
-    border-left: 4px solid #0EA5E9;
+    border-left: 4px solid #0EA5E9; /* Borda lateral azul */
 }
 
+/* Link para visualizar/download do anexo */
 .anexo-link {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 8px; /* Espaço entre ícone e texto */
     color: #0EA5E9;
     text-decoration: none;
     font-weight: 600;
     font-size: 14px;
 }
 
+/* Hover no link do anexo */
 .anexo-link:hover {
     color: #0284C7;
     text-decoration: underline;
 }
 
+/* Imagens anexas (com tamanho máximo) */
 .anexo-imagem {
     max-width: 200px;
     max-height: 200px;
@@ -314,44 +356,52 @@ button:hover {
 }
 
 /* === FAVORITOS === */
+
+/* Botão de favorito (estilo minimalista) */
 .btn-favorito {
     background: none;
     border: none;
     cursor: pointer;
     font-size: 18px;
     padding: 8px;
-    border-radius: 50%;
+    border-radius: 50%; /* Formato circular */
     transition: all 0.3s ease;
 }
 
+/* Hover no botão de favorito */
 .btn-favorito:hover {
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(139, 92, 246, 0.1); /* Fundo roxo muito claro */
 }
 
+/* Estilo quando está favoritado */
 .favoritado {
-    color: #F59E0B;
+    color: #F59E0B; /* Amarelo/laranja para favoritado */
 }
 
+/* Estilo quando não está favoritado */
 .nao-favoritado {
-    color: #6B7280;
+    color: #6B7280; /* Cinza para não favoritado */
 }
 
 /* === BOTÕES DE EXCLUSÃO === */
+
+/* Container para ações da pergunta (favorito + exclusão) */
 .acoes-pergunta {
     display: flex;
-    gap: 8px;
+    gap: 8px; /* Espaço entre botões */
     align-items: center;
 }
 
+/* Botão de exclusão genérico */
 .btn-excluir {
     background: none;
     border: none;
     cursor: pointer;
     font-size: 16px;
     padding: 6px;
-    border-radius: 50%;
+    border-radius: 50%; /* Formato circular */
     transition: all 0.3s ease;
-    color: #EF4444;
+    color: #EF4444; /* Vermelho para ação destrutiva */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -359,17 +409,20 @@ button:hover {
     height: 32px;
 }
 
+/* Hover no botão de exclusão */
 .btn-excluir:hover {
-    background: rgba(239, 68, 68, 0.1);
-    transform: scale(1.1);
+    background: rgba(239, 68, 68, 0.1); /* Fundo vermelho muito claro */
+    transform: scale(1.1); /* Aumenta ligeiramente */
 }
 
+/* Botão de exclusão específico para respostas (menor) */
 .btn-excluir-resposta {
     font-size: 14px;
     width: 28px;
     height: 28px;
 }
 
+/* Cabeçalho da pergunta (autor + ações) */
 .pergunta-header {
     display: flex;
     justify-content: space-between;
@@ -377,13 +430,15 @@ button:hover {
     margin-bottom: 10px;
 }
 
+/* Container para autor e botão de favorito */
 .autor-favorito {
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex: 1;
+    gap: 10px; /* Espaço entre autor e favorito */
+    flex: 1; /* Ocupa espaço disponível */
 }
 
+/* Cabeçalho da resposta (autor + ações) */
 .resposta-header {
     display: flex;
     justify-content: space-between;
@@ -392,12 +447,15 @@ button:hover {
 }
 
 /* === LOADING STATES (FÓRUM) === */
+
+/* Botão em estado de loading */
 button.loading {
     position: relative;
-    color: transparent;
-    pointer-events: none;
+    color: transparent; /* Esconde o texto */
+    pointer-events: none; /* Desativa cliques */
 }
 
+/* Spinner de loading para botões */
 button.loading::after {
     content: "";
     position: absolute;
@@ -408,17 +466,20 @@ button.loading::after {
     margin-left: -10px;
     margin-top: -10px;
     border: 2px solid transparent;
-    border-top-color: #ffffff;
+    border-top-color: #ffffff; /* Spinner branco */
     border-radius: 50%;
-    animation: loading-spinner 0.8s linear infinite;
+    animation: loading-spinner 0.8s linear infinite; /* Animação contínua */
 }
 
+/* Animação do spinner giratório */
 @keyframes loading-spinner {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
 
 /* === TOAST NOTIFICATIONS (FÓRUM) === */
+
+/* Base para notificações toast */
 .toast {
     position: fixed;
     top: 20px;
@@ -427,36 +488,41 @@ button.loading::after {
     border-radius: 12px;
     color: white;
     font-weight: 600;
-    z-index: 1000;
-    transform: translateX(400px);
-    transition: transform 0.3s ease;
+    z-index: 1000; /* Garante que fique acima de outros elementos */
+    transform: translateX(400px); /* Posição inicial fora da tela */
+    transition: transform 0.3s ease; /* Animação de deslizamento */
     max-width: 400px;
 }
 
+/* Toast quando visível */
 .toast.show {
-    transform: translateX(0);
+    transform: translateX(0); /* Posição final na tela */
 }
 
+/* Variantes de toast por tipo */
 .toast.success {
-    background: #10B981;
-    border-left: 4px solid #059669;
+    background: #10B981; /* Verde para sucesso */
+    border-left: 4px solid #059669; /* Borda lateral mais escura */
 }
 
 .toast.error {
-    background: #EF4444;
-    border-left: 4px solid #DC2626;
+    background: #EF4444; /* Vermelho para erro */
+    border-left: 4px solid #DC2626; /* Borda lateral mais escura */
 }
 
 .toast.warning {
-    background: #F59E0B;
-    border-left: 4px solid #D97706;
+    background: #F59E0B; /* Laranja para aviso */
+    border-left: 4px solid #D97706; /* Borda lateral mais escura */
 }
 
+/* === RESPONSIVIDADE === */
+
+/* Media query para telas menores que 600px */
 @media (max-width: 600px) {
     .container {
         margin: 15px;
         padding: 20px;
-        width: calc(100% - 30px);
+        width: calc(100% - 30px); /* Largura com margens menores */
     }
     
     header {
@@ -468,11 +534,11 @@ button.loading::after {
     }
     
     textarea {
-        height: 100px;
+        height: 100px; /* Altura menor em mobile */
         padding: 12px;
     }
     
     .page-title {
-        font-size: 22px;
+        font-size: 22px; /* Título menor em mobile */
     }
 }

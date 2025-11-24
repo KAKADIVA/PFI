@@ -1,11 +1,14 @@
+// Aguarda o carregamento completo do DOM antes de executar o script
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('🚀 Iniciando script...');
+  console.log('Iniciando script...');
 
-  // === PROTEÇÃO CONTRA BRUTEFORCE ===
+  // Variáveis para proteção contra brute force
   let tentativasLogin = 0;
   let tempoBloqueio = 0;
 
+  // Inicializa a proteção contra brute force
   function inicializarProtecao() {
+    // Recupera tentativas anteriores do localStorage
     const tentativasSalvas = localStorage.getItem('tentativasLogin');
     const ultimaTentativa = localStorage.getItem('ultimaTentativa');
     
@@ -19,37 +22,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Verifica se o usuário está bloqueado devido a muitas tentativas
   function verificarBloqueio() {
     const agora = Date.now();
+    // Verifica se ainda está no período de bloqueio
     if (tempoBloqueio > agora) {
       const segundosRestantes = Math.ceil((tempoBloqueio - agora) / 1000);
       throw new Error(`Muitas tentativas. Tente novamente em ${segundosRestantes} segundos.`);
     }
     
+    // Bloqueia após 5 tentativas falhas por 15 minutos
     if (tentativasLogin >= 5) {
-      tempoBloqueio = Date.now() + (15 * 60 * 1000); // 15 minutos
+      tempoBloqueio = Date.now() + (15 * 60 * 1000); // 15 minutos em milissegundos
       throw new Error('Muitas tentativas. Tente novamente em 15 minutos.');
     }
   }
 
+  // Registra uma tentativa falha de login
   function registrarTentativaFalha() {
     tentativasLogin++;
+    // Salva no localStorage para persistir entre recarregamentos
     localStorage.setItem('tentativasLogin', tentativasLogin.toString());
     localStorage.setItem('ultimaTentativa', Date.now().toString());
     
+    // Aviso preventivo a partir da 3ª tentativa
     if (tentativasLogin >= 3) {
       mostrarToast(`Cuidado! ${5 - tentativasLogin} tentativas restantes antes do bloqueio.`, 'warning');
     }
   }
 
+  // Reseta as tentativas de login (usado após login bem-sucedido)
   function resetarTentativas() {
     tentativasLogin = 0;
     tempoBloqueio = 0;
+    // Remove dados do localStorage
     localStorage.removeItem('tentativasLogin');
     localStorage.removeItem('ultimaTentativa');
   }
 
-  // === LOADING STATES ===
+  // Controla o estado de loading dos botões
   function setLoading(button, isLoading) {
     if (isLoading) {
       button.classList.add('loading');
@@ -60,18 +71,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // === TOAST NOTIFICATIONS ===
+  // Exibe notificações toast (mensagens temporárias)
   function mostrarToast(mensagem, tipo = 'success', duracao = 5000) {
+    // Cria elemento HTML para o toast
     const toast = document.createElement('div');
     toast.className = `toast ${tipo}`;
     toast.textContent = mensagem;
     
+    // Adiciona ao corpo do documento
     document.body.appendChild(toast);
     
-    // Trigger animation
+    // Trigger animation - pequeno delay para ativar a animação CSS
     setTimeout(() => toast.classList.add('show'), 100);
     
-    // Auto remove
+    // Auto remove após o tempo especificado
     setTimeout(() => {
       toast.classList.remove('show');
       setTimeout(() => {
@@ -82,24 +95,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }, duracao);
   }
 
-  // === VALIDAÇÃO DE FORMULÁRIO ===
+  // Inicializa a validação dos formulários
   function inicializarValidacao() {
-    // Validação de email
+    // Validação de email - para todos os inputs do tipo email
     const emailInputs = document.querySelectorAll('input[type="email"]');
     emailInputs.forEach(input => {
+      // Valida quando o campo perde o foco
       input.addEventListener('blur', validarEmail);
+      // Limpa erros durante a digitação
       input.addEventListener('input', limparErro);
     });
 
-    // Validação de senha
+    // Validação de senha - para todos os inputs do tipo password
     const senhaInputs = document.querySelectorAll('input[type="password"]');
     senhaInputs.forEach(input => {
+      // Valida força da senha em tempo real
       input.addEventListener('input', validarForcaSenha);
+      // Valida conteúdo quando perde o foco
       input.addEventListener('blur', validarSenha);
+      // Limpa erros durante a digitação
       input.addEventListener('input', limparErro);
     });
 
-    // Validação de nome
+    // Validação específica para o campo de nome no cadastro
     const nomeInput = document.getElementById('reg-name');
     if (nomeInput) {
       nomeInput.addEventListener('blur', validarNome);
@@ -107,9 +125,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Valida o campo de email usando regex
   function validarEmail(e) {
     const input = e.target;
     const email = input.value.trim();
+    // Regex para validar formato de email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     
     if (!email) {
@@ -126,6 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
+  // Valida o campo de senha
   function validarSenha(e) {
     const input = e.target;
     const senha = input.value;
@@ -135,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return false;
     }
     
+    // Mínimo de 6 caracteres
     if (senha.length < 6) {
       mostrarErro(input, 'Senha deve ter pelo menos 6 caracteres');
       return false;
@@ -144,6 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
+  // Valida o campo de nome
   function validarNome(e) {
     const input = e.target;
     const nome = input.value.trim();
@@ -153,6 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return false;
     }
     
+    // Mínimo de 2 caracteres
     if (nome.length < 2) {
       mostrarErro(input, 'Nome deve ter pelo menos 2 caracteres');
       return false;
@@ -162,33 +186,38 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
+  // Valida a força da senha e atualiza a barra de progresso visual
   function validarForcaSenha(e) {
     const input = e.target;
     const senha = input.value;
+    // Obtém ou cria elementos visuais de feedback
     const strengthBar = input.parentNode.querySelector('.senha-strength') || criarBarraForcaSenha(input);
     const contador = input.parentNode.querySelector('.contador-senha') || criarContadorSenha(input);
     
-    // Atualizar contador
+    // Atualizar contador de caracteres
     contador.textContent = `${senha.length}/6 caracteres`;
     
+    // Reset visual se senha estiver vazia
     if (senha.length === 0) {
       strengthBar.className = 'senha-strength';
       contador.className = 'contador-senha';
       return;
     }
     
+    // Calcula força baseada em múltiplos critérios
     let strength = 0;
-    if (senha.length >= 6) strength++;
-    if (senha.match(/[a-z]/) && senha.match(/[A-Z]/)) strength++;
-    if (senha.match(/\d/)) strength++;
-    if (senha.match(/[^a-zA-Z\d]/)) strength++;
+    if (senha.length >= 6) strength++; // Comprimento mínimo
+    if (senha.match(/[a-z]/) && senha.match(/[A-Z]/)) strength++; // Maiúsculas e minúsculas
+    if (senha.match(/\d/)) strength++; // Números
+    if (senha.match(/[^a-zA-Z\d]/)) strength++; // Caracteres especiais
     
+    // Aplica classes CSS baseadas na força calculada
     strengthBar.className = `senha-strength ${
       strength < 2 ? 'senha-fraca' : 
       strength < 4 ? 'senha-media' : 'senha-forte'
     }`;
     
-    // Atualizar cor do contador
+    // Atualizar cor do contador baseada na força
     contador.className = `contador-senha ${
       senha.length < 6 ? 'fraca' :
       strength < 2 ? 'fraca' :
@@ -196,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }`;
   }
 
+  // Cria a barra de força da senha dinamicamente
   function criarBarraForcaSenha(input) {
     const bar = document.createElement('div');
     bar.className = 'senha-strength';
@@ -203,6 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return bar;
   }
 
+  // Cria o contador de caracteres da senha
   function criarContadorSenha(input) {
     const contador = document.createElement('div');
     contador.className = 'contador-senha';
@@ -211,11 +242,14 @@ document.addEventListener('DOMContentLoaded', () => {
     return contador;
   }
 
+  // Exibe mensagem de erro no campo
   function mostrarErro(input, mensagem) {
     const group = input.parentNode;
+    // Aplica classes CSS para estado inválido
     group.classList.remove('valid');
     group.classList.add('invalid');
     
+    // Cria ou atualiza elemento de mensagem de erro
     let errorSpan = group.querySelector('.error-message');
     if (!errorSpan) {
       errorSpan = document.createElement('span');
@@ -225,32 +259,39 @@ document.addEventListener('DOMContentLoaded', () => {
     errorSpan.textContent = mensagem;
   }
 
+  // Exibe estado de sucesso no campo
   function mostrarSucesso(input) {
     const group = input.parentNode;
+    // Aplica classes CSS para estado válido
     group.classList.remove('invalid');
     group.classList.add('valid');
     
+    // Esconde mensagem de erro se existir
     const errorSpan = group.querySelector('.error-message');
     if (errorSpan) {
       errorSpan.style.display = 'none';
     }
   }
 
+  // Limpa os erros do campo durante a digitação
   function limparErro(e) {
     const input = e.target;
     const group = input.parentNode;
+    // Remove classes de estado
     group.classList.remove('invalid', 'valid');
     
+    // Esconde mensagem de erro
     const errorSpan = group.querySelector('.error-message');
     if (errorSpan) {
       errorSpan.style.display = 'none';
     }
   }
 
+  // Valida todo o formulário antes do envio
   function validarFormulario(form) {
     let valido = true;
     
-    // Validar todos os campos obrigatórios
+    // Valida todos os campos obrigatórios do formulário
     const inputs = form.querySelectorAll('input[required]');
     inputs.forEach(input => {
       if (input.type === 'email' && !validarEmail({ target: input })) {
@@ -258,6 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (input.type === 'password' && !validarSenha({ target: input })) {
         valido = false;
       } else if (!input.value.trim()) {
+        // Campo obrigatório vazio
         mostrarErro(input, 'Este campo é obrigatório');
         valido = false;
       }
@@ -266,15 +308,16 @@ document.addEventListener('DOMContentLoaded', () => {
     return valido;
   }
 
-  // === INICIALIZAÇÃO DAS FUNCIONALIDADES ===
+  // Inicializa todas as funcionalidades do sistema
   function inicializarTodasFuncionalidades() {
     inicializarValidacao();
     inicializarProtecao();
     
-    // Adicionar event listeners para formulários com validação
+    // Adiciona validação a todos os formulários da página
     const forms = document.querySelectorAll('form');
     forms.forEach(form => {
       form.addEventListener('submit', function(e) {
+        // Previne envio se validação falhar
         if (!validarFormulario(form)) {
           e.preventDefault();
         }
@@ -282,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // === SEU CÓDIGO ORIGINAL (COM MELHORIAS) ===
+  // Obtém referências aos elementos do DOM para manipulação
   const showLoginBtn = document.getElementById('show-login');
   const showRegisterBtn = document.getElementById('show-register');
   const loginForm = document.getElementById('login-form');
@@ -290,125 +333,120 @@ document.addEventListener('DOMContentLoaded', () => {
   const chkProfessional = document.getElementById('is-professional');
   const profFields = document.getElementById('prof-fields');
 
-  console.log('Elementos encontrados:', {
-    showLoginBtn: !!showLoginBtn,
-    showRegisterBtn: !!showRegisterBtn,
-    loginForm: !!loginForm,
-    registerForm: !!registerForm,
-    chkProfessional: !!chkProfessional,
-    profFields: !!profFields
-  });
-
-  // Se elementos não existirem, sair
+  // Verifica se os elementos necessários existem (debug)
   if (!showLoginBtn || !showRegisterBtn || !loginForm || !registerForm) {
-    console.error('❌ Elementos do formulário não encontrados!');
-    console.log('IDs procurados: show-login, show-register, login-form, register-form');
+    console.error('Elementos do formulário não encontrados!');
     return;
   }
 
-  // alternar formulários
+  // Função para mostrar o formulário de login
   function showLogin() {
-    console.log('Mostrando login');
     loginForm.classList.add('active');
     registerForm.classList.remove('active');
   }
   
+  // Função para mostrar o formulário de registro
   function showRegister() {
-    console.log('Mostrando registro');
     registerForm.classList.add('active');
     loginForm.classList.remove('active');
   }
 
+  // Adiciona event listeners para alternar entre formulários
   showLoginBtn.addEventListener('click', showLogin);
   showRegisterBtn.addEventListener('click', showRegister);
+  // Mostra o login por padrão ao carregar a página
   showLogin();
 
-  // mostrar/ocultar campos de profissional
+  // Mostra/oculta campos de profissional baseado no checkbox
   if (chkProfessional && profFields) {
     chkProfessional.addEventListener('change', () => {
-      console.log('Checkbox profissional:', chkProfessional.checked);
+      // Exibe campos extras apenas se marcado como profissional
       profFields.style.display = chkProfessional.checked ? 'block' : 'none';
     });
-  } else {
-    console.log('Elementos de profissional não encontrados');
   }
 
-  // LOGIN (COM PROTEÇÃO E LOADING)
+  // Event listener para o formulário de login
   loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+    e.preventDefault(); // Impede envio tradicional do formulário
     
     try {
-      verificarBloqueio();
+      verificarBloqueio(); // Verifica se usuário não está bloqueado
     } catch (error) {
       mostrarToast(error.message, 'error');
       return;
     }
 
+    // Valida campos antes do envio
     if (!validarFormulario(loginForm)) {
       return;
     }
 
+    // Obtém valores dos campos
     const email = document.getElementById('login-email').value.trim();
     const senha = document.getElementById('login-pass').value.trim();
     const submitBtn = loginForm.querySelector('button[type="submit"]');
 
-    console.log('Tentando login com:', { email, senha });
-
     try {
-      setLoading(submitBtn, true);
+      setLoading(submitBtn, true); // Ativa estado de loading
 
-  const res = await fetch('/usuarios/login', {
+      // Faz requisição AJAX para API de login
+      const res = await fetch('/usuarios/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
+        credentials: 'include', // Inclui cookies na requisição
         body: JSON.stringify({ email, senha })
       });
-
-      console.log('Status da resposta:', res.status);
       
       const data = await res.json();
-      console.log('Dados da resposta:', data);
       
       if (res.ok) {
-        console.log('Login bem-sucedido! Salvando no localStorage...');
-        resetarTentativas();
-        localStorage.setItem('usuarioLogado', JSON.stringify(data));
+        // Login bem-sucedido
+        resetarTentativas(); // Reseta contador de tentativas
+        localStorage.setItem('usuarioLogado', JSON.stringify(data)); // Salva sessão
         mostrarToast('Login realizado com sucesso!', 'success');
         
-        console.log('Redirecionando para forum.html...');
-        setTimeout(() => {
-          window.location.href = 'forum.html';
-        }, 1000);
+        // Redireciona baseado no tipo de usuário
+        if (data.tipo_usuario === 2) {
+          setTimeout(() => {
+            window.location.href = 'admin.html'; // Administrador
+          }, 1000);
+        } else {
+          setTimeout(() => {
+            window.location.href = 'forum.html'; // Usuário comum
+          }, 1000);
+        }
       } else {
+        // Login falhou
         registrarTentativaFalha();
-        console.log('Erro no login:', data.mensagem);
         mostrarToast(data.mensagem || 'Erro ao fazer login.', 'error');
       }
     } catch (err) {
+      // Erro de conexão
       registrarTentativaFalha();
       console.error('Erro completo no login:', err);
       mostrarToast('Erro ao conectar ao servidor.', 'error');
     } finally {
-      setLoading(submitBtn, false);
+      setLoading(submitBtn, false); // Desativa loading
     }
   });
 
-  // CADASTRO (COM VALIDAÇÃO E LOADING)
+  // Event listener para o formulário de cadastro
   registerForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    // Valida campos antes do envio
     if (!validarFormulario(registerForm)) {
       return;
     }
 
+    // Obtém valores dos campos
     const nome = document.getElementById('reg-name').value.trim();
     const email = document.getElementById('reg-email').value.trim();
     const senha = document.getElementById('reg-pass').value.trim();
     const isProfessional = document.getElementById('is-professional').checked;
     const submitBtn = registerForm.querySelector('button[type="submit"]');
 
-    console.log('Tentando cadastro:', { nome, email, isProfessional });
-
+    // Validação extra manual
     if (!nome || !email || !senha) {
       mostrarToast('Preencha todos os campos!', 'warning');
       return;
@@ -417,7 +455,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       setLoading(submitBtn, true);
 
-  const res = await fetch('/usuarios/register', {
+      // Faz requisição AJAX para API de cadastro
+      const res = await fetch('/usuarios/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -430,16 +469,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       const data = await res.json();
-      console.log('Resposta do cadastro:', data);
 
       if (res.ok) {
+        // Cadastro bem-sucedido
         mostrarToast('Cadastro realizado com sucesso!', 'success');
+        // Salva dados do usuário localmente
         localStorage.setItem('usuarioLogado', JSON.stringify({ 
           nome, 
           email, 
-          profissional: isProfessional 
+          profissional: isProfessional,
+          tipo_usuario: 1 // Usuário comum
         }));
         
+        // Redireciona para o fórum
         setTimeout(() => {
           window.location.href = 'forum.html';
         }, 1000);
@@ -454,8 +496,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Inicializar todas as funcionalidades
+  // Inicializar todas as funcionalidades quando o script carrega
   inicializarTodasFuncionalidades();
 
-  console.log('✅ Script carregado com sucesso!');
+  console.log('Script carregado com sucesso!');
 });

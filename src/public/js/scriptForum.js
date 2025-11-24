@@ -1,23 +1,28 @@
-let usuarioLogado = null;
-let perguntas = [];
-let perguntaIdAtual = null;
-let arquivoSelecionado = null;
+// Variáveis globais para gerenciar estado do fórum
+let usuarioLogado = null;      // Armazena dados do usuário logado
+let perguntas = [];           // Array com todas as perguntas carregadas
+let perguntaIdAtual = null;   // ID da pergunta sendo respondida no momento
+let arquivoSelecionado = null; // Arquivo selecionado para anexar
 
 // === SISTEMA DE EXCLUSÃO ===
+
+// Exclui uma pergunta após confirmação do usuário
 async function excluirPergunta(perguntaId) {
+  // Mostra modal de confirmação personalizado
   const confirmado = await confirmarAcao('Tem certeza que deseja excluir esta pergunta?<br><br><strong>Esta ação não pode ser desfeita.</strong>', 'exclusao');
   if (!confirmado) return;
 
   try {
-  const res = await fetch(`/usuarios/pergunta/${perguntaId}`, {
-      method: 'DELETE',
-      credentials: 'include'
+    // Faz requisição DELETE para API
+    const res = await fetch(`/usuarios/pergunta/${perguntaId}`, {
+        method: 'DELETE',
+        credentials: 'include' // Inclui cookies de autenticação
     });
 
     const data = await res.json();
     if (res.ok) {
       mostrarToast('Pergunta excluída com sucesso!', 'success');
-      await carregarPerguntas();
+      await carregarPerguntas(); // Recarrega a lista atualizada
     } else {
       mostrarToast(data.mensagem || 'Erro ao excluir pergunta', 'error');
     }
@@ -27,14 +32,15 @@ async function excluirPergunta(perguntaId) {
   }
 }
 
+// Exclui uma resposta após confirmação do usuário
 async function excluirResposta(respostaId) {
   const confirmado = await confirmarAcao('Tem certeza que deseja excluir esta resposta?<br><br><strong>Esta ação não pode ser desfeita.</strong>', 'exclusao');
   if (!confirmado) return;
 
   try {
-  const res = await fetch(`/usuarios/resposta/${respostaId}`, {
-      method: 'DELETE',
-      credentials: 'include'
+    const res = await fetch(`/usuarios/resposta/${respostaId}`, {
+        method: 'DELETE',
+        credentials: 'include'
     });
 
     const data = await res.json();
@@ -51,15 +57,19 @@ async function excluirResposta(respostaId) {
 }
 
 // === SISTEMA DE FAVORITOS ===
+
+// Inicializa o sistema de favoritos do localStorage
 function inicializarFavoritos() {
   let favoritos = JSON.parse(localStorage.getItem('favoritos') || '[]');
   return favoritos;
 }
 
+// Alterna o estado de favorito de uma pergunta
 function toggleFavorito(perguntaId) {
   let favoritos = JSON.parse(localStorage.getItem('favoritos') || '[]');
   const index = favoritos.indexOf(perguntaId);
   
+  // Adiciona ou remove do array de favoritos
   if (index > -1) {
     favoritos.splice(index, 1);
     mostrarToast('Pergunta removida dos favoritos', 'success');
@@ -68,28 +78,33 @@ function toggleFavorito(perguntaId) {
     mostrarToast('Pergunta adicionada aos favoritos', 'success');
   }
   
+  // Salva no localStorage
   localStorage.setItem('favoritos', JSON.stringify(favoritos));
-  renderPerguntas();
-  return index === -1;
+  renderPerguntas(); // Atualiza a visualização
+  return index === -1; // Retorna true se foi favoritado, false se desfavoritado
 }
 
+// Verifica se uma pergunta está favoritada
 function isFavoritado(perguntaId) {
   const favoritos = JSON.parse(localStorage.getItem('favoritos') || '[]');
   return favoritos.includes(perguntaId);
 }
 
+// Cria o botão de favorito com estado visual correto
 function criarBotaoFavorito(perguntaId) {
   const favoritado = isFavoritado(perguntaId);
   return `
     <button class="btn-favorito ${favoritado ? 'favoritado' : 'nao-favoritado'}" 
             onclick="toggleFavorito(${perguntaId})"
             aria-label="${favoritado ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">
-      ${favoritado ? '★' : '☆'}
+      ${favoritado ? '★' : '☆'} /* Estrela preenchida ou vazia */
     </button>
   `;
 }
 
 // === SISTEMA DE ANEXOS ===
+
+// Inicializa o sistema de upload de arquivos
 function inicializarUpload() {
   const inputAnexo = document.getElementById('anexoPergunta');
   const preview = document.getElementById('previewAnexo');
@@ -97,11 +112,13 @@ function inicializarUpload() {
   inputAnexo.addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (file) {
+      // Validação de tamanho (5MB máximo)
       if (file.size > 5 * 1024 * 1024) {
         mostrarToast('Arquivo muito grande. Máximo 5MB.', 'error');
         return;
       }
       
+      // Validação de tipo de arquivo
       const tiposPermitidos = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf', 
                               'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
       if (!tiposPermitidos.includes(file.type)) {
@@ -115,10 +132,12 @@ function inicializarUpload() {
   });
 }
 
+// Mostra preview do arquivo selecionado
 function mostrarPreviewArquivo(file) {
   const preview = document.getElementById('previewAnexo');
   const tamanho = formatarTamanhoArquivo(file.size);
   
+  // Cria HTML para mostrar informações do arquivo
   preview.innerHTML = `
     <div class="arquivo-preview">
       <div class="arquivo-info">
@@ -131,6 +150,7 @@ function mostrarPreviewArquivo(file) {
   preview.style.display = 'block';
 }
 
+// Remove o arquivo selecionado
 function removerAnexo() {
   const inputAnexo = document.getElementById('anexoPergunta');
   const preview = document.getElementById('previewAnexo');
@@ -140,6 +160,7 @@ function removerAnexo() {
   arquivoSelecionado = null;
 }
 
+// Formata o tamanho do arquivo para leitura humana
 function formatarTamanhoArquivo(bytes) {
   if (bytes === 0) return '0 Bytes';
   const k = 1024;
@@ -149,6 +170,8 @@ function formatarTamanhoArquivo(bytes) {
 }
 
 // === LOADING STATES ===
+
+// Controla estado de loading dos botões
 function setLoading(button, isLoading) {
   if (isLoading) {
     button.classList.add('loading');
@@ -160,7 +183,10 @@ function setLoading(button, isLoading) {
 }
 
 // === TOAST NOTIFICATIONS ===
+
+// Exibe notificações toast temporárias
 function mostrarToast(mensagem, tipo = 'success', duracao = 5000) {
+  // Remove toasts existentes para evitar sobreposição
   const toastsExistentes = document.querySelectorAll('.toast');
   toastsExistentes.forEach(toast => {
     if (toast.parentNode) {
@@ -174,8 +200,10 @@ function mostrarToast(mensagem, tipo = 'success', duracao = 5000) {
   
   document.body.appendChild(toast);
   
+  // Animação de entrada
   setTimeout(() => toast.classList.add('show'), 100);
   
+  // Auto-remove após tempo determinado
   setTimeout(() => {
     toast.classList.remove('show');
     setTimeout(() => {
@@ -187,6 +215,8 @@ function mostrarToast(mensagem, tipo = 'success', duracao = 5000) {
 }
 
 // === CONFIRMAÇÃO DE AÇÕES ===
+
+// Mostra modal de confirmação para ações importantes
 function confirmarAcao(mensagem, tipo = 'exclusao') {
   return new Promise((resolve) => {
     const modal = criarModalConfirmacao(mensagem, resolve, tipo);
@@ -194,6 +224,7 @@ function confirmarAcao(mensagem, tipo = 'exclusao') {
   });
 }
 
+// Cria modal de confirmação personalizado
 function criarModalConfirmacao(mensagem, callback, tipo = 'exclusao') {
   const modal = document.createElement('div');
   modal.style.cssText = `
@@ -202,7 +233,7 @@ function criarModalConfirmacao(mensagem, callback, tipo = 'exclusao') {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.5); /* Overlay escuro semi-transparente */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -221,7 +252,7 @@ function criarModalConfirmacao(mensagem, callback, tipo = 'exclusao') {
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
       max-width: 400px;
       width: 90%;
-      border: 3px solid ${corPrincipal};
+      border: 3px solid ${corPrincipal}; /* Borda colorida por tipo */
       text-align: center;
     ">
       <div style="font-size: 48px; margin-bottom: 15px;">${icone}</div>
@@ -275,16 +306,18 @@ function criarModalConfirmacao(mensagem, callback, tipo = 'exclusao') {
     </div>
   `;
   
+  // Event listeners para os botões do modal
   modal.querySelector('#confirmar-ok').addEventListener('click', () => {
     document.body.removeChild(modal);
-    callback(true);
+    callback(true); // Confirma a ação
   });
   
   modal.querySelector('#confirmar-cancelar').addEventListener('click', () => {
     document.body.removeChild(modal);
-    callback(false);
+    callback(false); // Cancela a ação
   });
   
+  // Fecha modal ao clicar no overlay
   modal.addEventListener('click', (e) => {
     if (e.target === modal) {
       document.body.removeChild(modal);
@@ -296,20 +329,22 @@ function criarModalConfirmacao(mensagem, callback, tipo = 'exclusao') {
 }
 
 // === LOGOUT CORRIGIDO (MENSAGEM AMIGÁVEL) ===
+
+// Processo de logout com confirmação
 async function logout() {
   const confirmado = await confirmarLogout();
   if (!confirmado) return;
   
   try {
     setLoading(document.querySelector('.logout-btn'), true);
-  await fetch('/usuarios/logout', {
-      method: 'POST',
-      credentials: 'include'
+    await fetch('/usuarios/logout', {
+        method: 'POST',
+        credentials: 'include'
     });
-    localStorage.removeItem('usuarioLogado');
+    localStorage.removeItem('usuarioLogado'); // Remove dados locais
     mostrarToast('Logout realizado com sucesso!', 'success');
     setTimeout(() => {
-      window.location.href = 'index.html';
+      window.location.href = 'index.html'; // Redireciona para login
     }, 1000);
   } catch (error) {
     console.error('Erro ao fazer logout:', error);
@@ -320,6 +355,8 @@ async function logout() {
 }
 
 // === MODAL ESPECÍFICO PARA LOGOUT ===
+
+// Confirmação específica para logout
 function confirmarLogout() {
   return new Promise((resolve) => {
     const modal = criarModalLogout(resolve);
@@ -327,6 +364,7 @@ function confirmarLogout() {
   });
 }
 
+// Cria modal específico para confirmação de logout
 function criarModalLogout(callback) {
   const modal = document.createElement('div');
   modal.style.cssText = `
@@ -350,7 +388,7 @@ function criarModalLogout(callback) {
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
       max-width: 400px;
       width: 90%;
-      border: 3px solid #0EA5E9;
+      border: 3px solid #0EA5E9; /* Azul para logout */
       text-align: center;
     ">
       <div style="font-size: 48px; margin-bottom: 15px;">👋</div>
@@ -425,10 +463,12 @@ function criarModalLogout(callback) {
 }
 
 // MODAL PARA RESPONDER
+
+// Cria modal para escrever respostas como profissional
 function criarModalResposta() {
     const modalExistente = document.getElementById('modal-resposta');
     if (modalExistente) {
-        modalExistente.remove();
+        modalExistente.remove(); // Remove modal existente para recriar
     }
 
     const modalHTML = `
@@ -439,7 +479,7 @@ function criarModalResposta() {
             width: 100%;
             height: 100%;
             background: rgba(0,0,0,0.5);
-            display: none;
+            display: none; /* Escondido por padrão */
             justify-content: center;
             align-items: center;
             z-index: 1000;
@@ -451,7 +491,7 @@ function criarModalResposta() {
                 box-shadow: 0 20px 40px rgba(0,0,0,0.3);
                 max-width: 500px;
                 width: 90%;
-                border: 3px solid #8B5CF6;
+                border: 3px solid #8B5CF6; /* Borda roxa */
             ">
                 <h3 style="
                     color: #0EA5E9;
@@ -524,16 +564,16 @@ function criarModalResposta() {
 // Verificar se usuário está logado
 async function verificarSessao() {
   try {
-  const res = await fetch('/usuarios/sessao', {
-      credentials: 'include'
+    const res = await fetch('/usuarios/sessao', {
+        credentials: 'include' // Inclui cookies de sessão
     });
     
     if (res.ok) {
       usuarioLogado = await res.json();
       document.getElementById('boasVindas').innerText = `Olá, ${usuarioLogado.nome}`;
-      await carregarPerguntas();
+      await carregarPerguntas(); // Carrega perguntas após verificar sessão
     } else {
-      window.location.href = 'index.html';
+      window.location.href = 'index.html'; // Redireciona se não estiver logado
     }
   } catch (error) {
     console.error('Erro ao verificar sessão:', error);
@@ -545,11 +585,11 @@ async function verificarSessao() {
 async function carregarPerguntas() {
   try {
     console.log('Carregando perguntas...');
-  const res = await fetch('/usuarios/pergunta');
+    const res = await fetch('/usuarios/pergunta');
     if (res.ok) {
       perguntas = await res.json();
       console.log('Perguntas carregadas:', perguntas);
-      await renderPerguntas();
+      await renderPerguntas(); // Renderiza as perguntas na tela
     } else {
       console.log('Erro ao carregar perguntas');
     }
@@ -560,7 +600,7 @@ async function carregarPerguntas() {
 
 // Enviar pergunta (COM ANEXOS E LOADING)
 async function enviarPergunta() {
-  const titulo = "Pergunta";
+  const titulo = "Pergunta"; // Título padrão
   const descricao = document.getElementById('perguntaInput').value.trim();
   
   if (!descricao) {
@@ -572,18 +612,19 @@ async function enviarPergunta() {
     const submitBtn = document.querySelector('.question-area button');
     setLoading(submitBtn, true);
     
+    // Verifica se há arquivo para anexar
     if (arquivoSelecionado) {
-      const formData = new FormData();
+      const formData = new FormData(); // Usa FormData para envio de arquivos
       formData.append('titulo', titulo);
       formData.append('descricao', descricao);
       formData.append('anexo', arquivoSelecionado);
       
       console.log('📤 Enviando pergunta com anexo...');
       
-  const res = await fetch('/usuarios/pergunta', {
+      const res = await fetch('/usuarios/pergunta', {
         method: 'POST',
         credentials: 'include',
-        body: formData
+        body: formData // Não define Content-Type - o browser define automaticamente com boundary
       });
 
       const data = await res.json();
@@ -597,11 +638,12 @@ async function enviarPergunta() {
         mostrarToast(data.mensagem || 'Erro ao enviar pergunta', 'error');
       }
     } else {
+      // Envio sem anexo (JSON normal)
       const body = JSON.stringify({ titulo, descricao });
       
       console.log('📤 Enviando pergunta sem anexo...');
       
-  const res = await fetch('/usuarios/pergunta', {
+      const res = await fetch('/usuarios/pergunta', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -629,21 +671,23 @@ async function enviarPergunta() {
 
 // ABRIR MODAL PARA RESPONDER
 async function responder(perguntaId) {
-    perguntaIdAtual = perguntaId;
+    perguntaIdAtual = perguntaId; // Guarda o ID para usar no envio
     criarModalResposta();
     
     const modal = document.getElementById('modal-resposta');
     const textarea = document.getElementById('resposta-text');
     
-    modal.style.display = 'flex';
-    textarea.focus();
+    modal.style.display = 'flex'; // Mostra o modal
+    textarea.focus(); // Foca no campo de texto
     
+    // Fecha modal ao clicar no overlay
     modal.addEventListener('click', function(e) {
         if (e.target === modal) {
             fecharModalResposta();
         }
     });
     
+    // Fecha modal com tecla ESC
     document.addEventListener('keydown', function fecharComESC(e) {
         if (e.key === 'Escape') {
             fecharModalResposta();
@@ -658,7 +702,7 @@ function fecharModalResposta() {
     if (modal) {
         modal.style.display = 'none';
     }
-    perguntaIdAtual = null;
+    perguntaIdAtual = null; // Limpa o ID guardado
 }
 
 // ENVIAR RESPOSTA (COM LOADING)
@@ -679,7 +723,7 @@ async function enviarResposta() {
         const submitBtn = document.querySelector('#modal-resposta button[onclick="enviarResposta()"]');
         setLoading(submitBtn, true);
 
-  const res = await fetch('/usuarios/resposta', {
+        const res = await fetch('/usuarios/resposta', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
@@ -706,10 +750,10 @@ async function enviarResposta() {
     }
 }
 
-// Carregar respostas de uma pergunta
+// Carregar respostas de uma pergunta específica
 async function carregarRespostas(perguntaId) {
   try {
-  const res = await fetch(`/usuarios/resposta/${perguntaId}`);
+    const res = await fetch(`/usuarios/resposta/${perguntaId}`);
     if (res.ok) {
       return await res.json();
     }
@@ -723,8 +767,9 @@ async function carregarRespostas(perguntaId) {
 // Renderizar perguntas (COM FAVORITOS, EXCLUSÃO E ANEXOS CORRIGIDOS)
 async function renderPerguntas() {
   const lista = document.getElementById('listaPerguntas');
-  lista.innerHTML = '';
+  lista.innerHTML = ''; // Limpa a lista antes de renderizar
 
+  // Itera sobre cada pergunta e renderiza com suas respostas
   for (const pergunta of perguntas) {
     const respostas = await carregarRespostas(pergunta.id);
     
@@ -743,6 +788,7 @@ async function renderPerguntas() {
     if (pergunta.nome_arquivo) {
       const isImage = /\.(jpg|jpeg|png|gif)$/i.test(pergunta.nome_arquivo);
       if (isImage) {
+        // Para imagens, mostra preview
         anexoHTML = `
           <div class="anexo-pergunta">
             <a href="/uploads/${pergunta.nome_arquivo}" target="_blank" class="anexo-link">
@@ -752,6 +798,7 @@ async function renderPerguntas() {
           </div>
         `;
       } else {
+        // Para outros arquivos, apenas link para download
         anexoHTML = `
           <div class="anexo-pergunta">
             <a href="/uploads/${pergunta.nome_arquivo}" target="_blank" class="anexo-link">
@@ -762,6 +809,7 @@ async function renderPerguntas() {
       }
     }
     
+    // Constrói o HTML da pergunta com todas as informações
     div.innerHTML = `
       <div class="pergunta-header">
         <div class="autor-favorito">

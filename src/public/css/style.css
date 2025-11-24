@@ -1,3 +1,4 @@
+/*  Variáveis CSS para cores e valores reutilizáveis */
 :root{
   --bg: #faf5ff;
   --card: #ffffff;
@@ -8,11 +9,15 @@
   --gap: 16px;
 }
 
+/*  Reset básico para todos os elementos */
 *{box-sizing:border-box}
 html,body{height:100%}
+
+/*  Estilos principais do corpo */
 body{
   margin:0;
   font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  /*  Gradiente de fundo */
   background: linear-gradient(135deg, #F0F9FF 0%, #FAF5FF 50%, #FEFCE8 100%);
   display:flex;
   align-items:center;
@@ -22,11 +27,13 @@ body{
   min-height: 100vh;
 }
 
-/* Container card */
+/*  Container principal */
 .container{
   width:100%;
   max-width:400px;
 }
+
+/*  Cartão que contém os formulários */
 .card{
   background:var(--card);
   border-radius:var(--radius);
@@ -39,7 +46,7 @@ body{
   width: 100%;
 }
 
-/* Switch panel */
+/*  Painel de alternância entre login/cadastro */
 .switch-panel{
   background: linear-gradient(135deg, #8B5CF6, #0EA5E9, #F59E0B);
   color:white;
@@ -52,30 +59,15 @@ body{
   text-align:center;
   position: relative;
 }
-.switch-panel .text{
-  width: 100%;
-}
-.switch-panel h2{
-  margin:0 0 10px;
-  font-size:22px;
-  font-weight:700;
-  color: #FFFFFF;
-}
-.switch-panel p{
-  margin:0 0 15px;
-  color: #E5E7EB;
-  font-weight:500;
-  font-size:14px;
-  line-height: 1.4;
-}
 
-/* Logo AutKids */
+/*  Logo da aplicação */
 .logo {
   font-size: 28px;
   margin-bottom: 15px;
   color: #FFFFFF;
   font-weight: 800;
 }
+/* Emojis decorativos */
 .logo::before {
   content: "🌟 ";
   font-size: 24px;
@@ -85,7 +77,7 @@ body{
   font-size: 24px;
 }
 
-/* Botões */
+/*  Estilos base para botões */
 .btn{
   border:0;
   padding:12px 16px;
@@ -97,17 +89,25 @@ body{
   font-size:14px;
   width: 100%;
 }
+
+/*  Efeito de pressionar */
 .btn:active{transform:translateY(1px)}
+
+/*  Botão estilo ghost (transparente) */
 .btn.ghost{
   background:transparent;
   color:#FFFFFF;
   border:2px solid rgba(255,255,255,0.4);
   font-weight:600;
 }
+
+/*  Hover do botão ghost */
 .btn.ghost:hover{
   background: rgba(255,255,255,0.15);
   border-color: rgba(255,255,255,0.6);
 }
+
+/* COMENTÁRIO: Botão primário para ações principais */
 .btn.primary{
   background: linear-gradient(135deg, #8B5CF6, #7C3AED);
   color:#FFFFFF;
@@ -115,18 +115,22 @@ body{
   width: 100%;
   margin-top: 10px;
 }
+
+/*  Hover do botão primário */
 .btn.primary:hover{
   background: linear-gradient(135deg, #7C3AED, #6D28D9);
   box-shadow: 0 6px 15px rgba(139, 92, 246, 0.4);
 }
 
-/* Área de formulários */
+/*  Área dos formulários */
 .forms{
   padding:30px 25px;
   display:flex;
   align-items:center;
   justify-content:center;
 }
+
+/*  Formulários (inicialmente escondidos) */
 .form{
   width:100%;
   display:none;
@@ -134,20 +138,26 @@ body{
   gap:15px;
   animation: fadeIn .45s ease both;
 }
+
+/*  Formulário ativo (visível) */
 .form.active{display:flex}
 
-/* Inputs */
+/* Grupos de input com label */
 .input-group{
   display:flex;
   flex-direction:column;
   gap:6px;
   width: 100%;
 }
+
+/* Labels dos inputs */
 .input-group label{
   font-size:13px;
   color:#374151;
   font-weight:600;
 }
+
+/* Campos de input */
 .input-group input{
   padding:12px 14px;
   border-radius:10px;
@@ -160,12 +170,14 @@ body{
   font-weight:500;
   width: 100%;
 }
+
+/*  Foco nos inputs */
 .input-group input:focus{
   border-color: #8B5CF6;
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
 }
 
-/* CHECKBOX */
+/* Estilo específico para checkbox */
 .input-group.checkbox{
   flex-direction:row;
   align-items:center;
@@ -177,6 +189,8 @@ body{
   margin: 5px 0;
   cursor: pointer;
 }
+
+/*  Label do checkbox */
 .input-group.checkbox label{
   color: #92400E;
   font-weight: 700;
@@ -185,6 +199,8 @@ body{
   flex: 1;
   cursor: pointer;
 }
+
+/* Checkbox personalizado */
 .input-group.checkbox input[type="checkbox"]{
   width: 18px;
   height: 18px;
@@ -198,10 +214,14 @@ body{
   position: relative;
   transition: all 0.3s ease;
 }
+
+/*  Checkbox marcado */
 .input-group.checkbox input[type="checkbox"]:checked{
   background-color: #8B5CF6;
   border-color: #8B5CF6;
 }
+
+/*  Ícone de check */
 .input-group.checkbox input[type="checkbox"]:checked::after{
   content: "✓";
   position: absolute;
@@ -212,12 +232,14 @@ body{
   left: 50%;
   transform: translate(-50%, -50%);
 }
+
+/*  Foco no checkbox */
 .input-group.checkbox input[type="checkbox"]:focus{
   outline: none;
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
 }
 
-/* Profissionais fields */
+/*  Campos extras para profissionais */
 #prof-fields {
   background: #E0F2FE;
   padding: 12px;
@@ -228,7 +250,7 @@ body{
   margin: 5px 0;
 }
 
-/* Headings inside forms */
+/*  Títulos dos formulários */
 .form h3{
   margin:0 0 12px;
   font-size:22px;
@@ -237,15 +259,17 @@ body{
   text-align:center;
 }
 
-/* === VALIDAÇÃO DE FORMULÁRIO === */
+/* Validação de formulário - estado válido */
 .input-group.valid input {
   border-color: #10B981;
 }
 
+/* Validação de formulário - estado inválido */
 .input-group.invalid input {
   border-color: #EF4444;
 }
 
+/*  Mensagens de erro */
 .input-group .error-message {
   color: #EF4444;
   font-size: 11px;
@@ -253,10 +277,12 @@ body{
   display: none;
 }
 
+/*  Exibe mensagem de erro */
 .input-group.invalid .error-message {
   display: block;
 }
 
+/*  Barra de força da senha */
 .senha-strength {
   height: 3px;
   border-radius: 2px;
@@ -264,11 +290,12 @@ body{
   transition: all 0.3s ease;
 }
 
+/* C Estados da barra de força */
 .senha-fraca { background: #EF4444; width: 25%; }
 .senha-media { background: #F59E0B; width: 50%; }
 .senha-forte { background: #10B981; width: 100%; }
 
-/* === CONTADOR DE CARACTERES === */
+/*  Contador de caracteres da senha */
 .contador-senha {
     font-size: 11px;
     color: #6B7280;
@@ -276,6 +303,7 @@ body{
     text-align: right;
 }
 
+/*  Cores do contador baseadas na força */
 .contador-senha.fraca {
     color: #EF4444;
 }
@@ -288,13 +316,14 @@ body{
     color: #10B981;
 }
 
-/* === LOADING STATES === */
+/*  Estados de loading para botões */
 .btn.loading {
   position: relative;
   color: transparent;
   pointer-events: none;
 }
 
+/*  Spinner de loading */
 .btn.loading::after {
   content: "";
   position: absolute;
@@ -310,12 +339,13 @@ body{
   animation: loading-spinner 0.8s linear infinite;
 }
 
+/* Animação do spinner */
 @keyframes loading-spinner {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
-/* Toast notifications */
+/*  Notificações toast */
 .toast {
   position: fixed;
   top: 20px;
@@ -331,10 +361,12 @@ body{
   font-size: 13px;
 }
 
+/*  Toast visível */
 .toast.show {
   transform: translateX(0);
 }
 
+/*  Variantes de toast */
 .toast.success {
   background: #10B981;
   border-left: 4px solid #059669;
@@ -350,12 +382,13 @@ body{
   border-left: 4px solid #D97706;
 }
 
-/* Layout para telas maiores */
+/*  Layout para tablets e maiores */
 @media (min-width: 768px) {
   .container{
     max-width: 800px;
   }
   
+  /* Layout em linha para desktop */
   .card{
     flex-direction: row;
     min-height: 500px;
@@ -371,6 +404,7 @@ body{
     padding: 40px 30px;
   }
   
+  /*  Ajustes de tipografia para desktop */
   .switch-panel h2{
     font-size: 24px;
   }
@@ -402,7 +436,7 @@ body{
   }
 }
 
-/* Telas muito grandes */
+/*  Telas muito grandes */
 @media (min-width: 1200px) {
   .container{
     max-width: 900px;
@@ -421,7 +455,7 @@ body{
   }
 }
 
-/* Mobile */
+/*  Mobile */
 @media (max-width: 767px) {
   body {
     padding: 15px;
@@ -434,7 +468,7 @@ body{
   }
 }
 
-/* Mobile pequeno */
+/*  Mobile pequeno */
 @media (max-width: 480px){
   body {
     padding: 10px;
@@ -449,19 +483,20 @@ body{
   }
 }
 
-/* simple animations */
+/*  Animações de entrada */
 @keyframes fadeIn{
   from{opacity:0; transform:translateY(8px)}
   to{opacity:1; transform:none}
 }
 
+/* Efeito hover no cartão */
 .card:hover{
   transform:translateY(-3px); 
   transition:transform .25s ease;
   box-shadow: 0 15px 30px rgba(139, 92, 246, 0.3);
 }
 
-/* Garantir que inputs sejam legíveis em mobile */
+/*  Garantir legibilidade em mobile */
 input, textarea, select {
   -webkit-appearance: none;
   -moz-appearance: none;

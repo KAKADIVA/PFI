@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Administrador - AutKids</title>
+  <link rel="stylesheet" href="./css/styleAdmin.css">
+</head>
+<body>
+  <header>
+    <h1 class="page-title">AutKids - Painel do Administrador</h1>
+    <button class="logout-btn" onclick="logout()">Sair</button>
+  </header>
+
+  <div class="container">
+    <h2 id="boasVindas">Carregando...</h2>
+    
+    <div class="admin-stats">
+      <div class="stat-card">
+        <h3>📊 Estatísticas do Sistema</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number" id="totalUsuarios">0</span>
+            <span class="stat-label">Total de Usuários</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="totalProfissionais">0</span>
+            <span class="stat-label">Profissionais</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="totalPerguntas">0</span>
+            <span class="stat-label">Perguntas</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="totalRespostas">0</span>
+            <span class="stat-label">Respostas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTÕES PARA CARREGAR TUDO DE UMA VEZ -->
+    <div class="card-actions-full">
+      <button onclick="carregarTudo()" class="btn-admin primary large">🔄 Carregar Todos os Dados</button>
+    </div>
+
+    <!-- TRÊS COLUNAS LADO A LADO -->
+    <div class="admin-columns">
+      <!-- COLUNA 1: USUÁRIOS -->
+      <div class="admin-column">
+        <div class="admin-card">
+          <h3>👥 Usuários</h3>
+          <div class="card-actions">
+            <button onclick="carregarUsuarios()" class="btn-admin primary">Atualizar Usuários</button>
+          </div>
+          <div id="listaUsuarios" class="lista-admin">
+            <p style="text-align: center; color: #9CA3AF; padding: 20px;">
+              Clique para carregar os usuários
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUNA 2: PERGUNTAS -->
+      <div class="admin-column">
+        <div class="admin-card">
+          <h3>📝 Perguntas</h3>
+          <div class="card-actions">
+            <button onclick="carregarTodasPerguntas()" class="btn-admin primary">Atualizar Perguntas</button>
+          </div>
+          <div id="listaPerguntas" class="lista-admin">
+            <p style="text-align: center; color: #9CA3AF; padding: 20px;">
+              Clique para carregar as perguntas
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUNA 3: RESPOSTAS -->
+      <div class="admin-column">
+        <div class="admin-card">
+          <h3>💬 Respostas</h3>
+          <div class="card-actions">
+            <button onclick="carregarTodasRespostas()" class="btn-admin primary">Atualizar Respostas</button>
+          </div>
+          <div id="listaRespostas" class="lista-admin">
+            <p style="text-align: center; color: #9CA3AF; padding: 20px;">
+              Clique para carregar as respostas
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/scriptAdmin.js"></script>
+</body>
+</html>

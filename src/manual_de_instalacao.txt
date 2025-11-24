@@ -1,0 +1,24 @@
+Para instalar e executar a aplicação AutKids em ambiente local, são necessários os seguintes softwares:
+• Node.js instalado
+• MySQL instalado e configurado
+• Navegador (Google Chrome, Mozilla Firefox ou similar)
+• Editor de código, preferencialmente o Visual Studio Code
+
+Procedimentos de Instalação
+Primeiro, realizou-se o download do projeto por meio do repositório oficial no GitHub: https://github.com/klarajunkes/PFI
+
+Após o download, o projeto foi aberto no Visual Studio Code.
+No terminal integrado do editor, instalou-se as dependências do Node.js utilizando o comando:
+
+npm install
+
+Em seguida, criou-se o banco de dados MySQL conforme a modelagem definida no MER.
+No back-end, configurou-se o arquivo responsável pela conexão com o servidor MySQL, ajustando host, usuário, senha e nome do banco conforme o ambiente local.
+
+Execução do Servidor
+Para iniciar a aplicação, utilizou-se o comando:
+
+npm start
+
+Após a inicialização, a aplicação passou a funcionar localmente no endereço:
+http://localhost:3000
