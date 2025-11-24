@@ -97,7 +97,7 @@ function criarBotaoFavorito(perguntaId) {
     <button class="btn-favorito ${favoritado ? 'favoritado' : 'nao-favoritado'}" 
             onclick="toggleFavorito(${perguntaId})"
             aria-label="${favoritado ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">
-      ${favoritado ? '★' : '☆'} /* Estrela preenchida ou vazia */
+      ${favoritado ? '★' : '☆'} 
     </button>
   `;
 }
