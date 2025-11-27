@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const conexao = require('../config/db');
-const bcrypt = require('bcryptjs');
 const multer = require('multer');
 const path = require('path');
 
@@ -77,13 +76,13 @@ router.post('/register', async (req, res) => {
       return res.status(409).json({ mensagem: 'E-mail já cadastrado!' });
     }
 
-    // Criptografa a senha usando bcrypt
-    const hash = await bcrypt.hash(senha, 10);
+
+    const senhaTextoPuro = senha;
     
     // Insere novo usuário no banco - sempre como tipo_usuario = 1 (usuário comum)
     const [result] = await conexao.promise().query(
-       'INSERT INTO usuario (nome, email, senha, profissional, tipo_usuario) VALUES (?, ?, ?, ?, 1)',
-       [nome, email, hash, profissional ? 1 : 0]
+       'INSERT INTO usuario (nome, email, senha, profissional, tipo_usuario, status) VALUES (?, ?, ?, ?, 1, 1)',
+       [nome, email, senhaTextoPuro, profissional ? 1 : 0]
     );
 
     // Cria sessão do usuário
@@ -120,14 +119,13 @@ router.post('/login', async (req, res) => {
       'SELECT id, nome, senha, profissional, tipo_usuario FROM usuario WHERE email = ?',
       [email]
     );
-
     if (rows.length === 0) {
       return res.status(401).json({ mensagem: 'E-mail ou senha inválidos!' });
     }
 
     const usuario = rows[0];
-    // Compara senha fornecida com hash armazenado
-    const senhaCorreta = await bcrypt.compare(senha, usuario.senha);
+ 
+    const senhaCorreta = (senha === usuario.senha);
 
     if (!senhaCorreta) {
       return res.status(401).json({ mensagem: 'E-mail ou senha inválidos!' });
@@ -184,6 +182,7 @@ router.get('/pergunta', async (req, res) => {
              p.nome_arquivo, u.nome AS autor, u.profissional
       FROM pergunta p
       LEFT JOIN usuario u ON u.id = p.fk_Usuario_id
+      WHERE u.status = 1
       ORDER BY p.id DESC
     `);
     res.status(200).json(rows);
@@ -230,7 +229,7 @@ router.post('/pergunta', upload.single('anexo'), async (req, res) => {
       SELECT p.*, u.nome as autor, u.profissional 
       FROM pergunta p 
       JOIN usuario u ON p.fk_Usuario_id = u.id 
-      WHERE p.id = ?
+      WHERE p.id = ? AND u.status = 1
     `, [result.insertId]);
 
     res.status(201).json({
@@ -305,7 +304,7 @@ router.get('/resposta/:perguntaId', async (req, res) => {
       SELECT r.*, u.nome AS autor, u.profissional, r.fk_Usuario_id as usuario_id
       FROM resposta r 
       LEFT JOIN usuario u ON u.id = r.fk_Usuario_id 
-      WHERE r.fk_Pergunta_id = ? 
+      WHERE r.fk_Pergunta_id = ? AND u.status = 1
       ORDER BY r.id ASC`,
       [perguntaId]
     );
@@ -395,69 +394,15 @@ router.get('/profissional', async (req, res) => {
   }
 });
 
-// Rota para mudar senha do usuário
-router.post('/mudar-senha', async (req, res) => {
-  const { senhaAtual, novaSenha } = req.body;
-
-  if (!req.session.usuario) {
-    return res.status(401).json({ mensagem: 'Usuário não autenticado.' });
-  }
-
-  if (!senhaAtual || !novaSenha) {
-    return res.status(400).json({ mensagem: 'Preencha todos os campos!' });
-  }
-
-  if (novaSenha.length < 6) {
-    return res.status(400).json({ mensagem: 'A nova senha deve ter pelo menos 6 caracteres.' });
-  }
-
-  try {
-    const usuarioId = req.session.usuario.id;
-    
-    // Busca senha atual do usuário
-    const [rows] = await conexao.promise().query(
-      'SELECT senha FROM usuario WHERE id = ?',
-      [usuarioId]
-    );
-
-    if (rows.length === 0) {
-      return res.status(404).json({ mensagem: 'Usuário não encontrado.' });
-    }
-
-    const usuario = rows[0];
-    // Verifica se senha atual está correta
-    const senhaCorreta = await bcrypt.compare(senhaAtual, usuario.senha);
-    
-    if (!senhaCorreta) {
-      return res.status(401).json({ mensagem: 'Senha atual incorreta.' });
-    }
-
-    // Criptografa nova senha
-    const hashNovaSenha = await bcrypt.hash(novaSenha, 10);
-    
-    // Atualiza senha no banco de dados
-    await conexao.promise().query(
-      'UPDATE usuario SET senha = ? WHERE id = ?',
-      [hashNovaSenha, usuarioId]
-    );
-
-    res.json({ mensagem: 'Senha alterada com sucesso!' });
-    
-  } catch (erro) {
-    console.error('Erro ao mudar senha:', erro);
-    res.status(500).json({ mensagem: 'Erro ao alterar senha.' });
-  }
-});
-
 // ==================== ROTAS DE ADMINISTRADOR ====================
 
 // Rota para obter estatísticas do sistema (apenas admin)
 router.get('/admin/estatisticas', verificarAdmin, async (req, res) => {
   try {
     // Consulta total de usuários
-    const [totalUsuarios] = await conexao.promise().query('SELECT COUNT(*) as total FROM usuario');
+    const [totalUsuarios] = await conexao.promise().query('SELECT COUNT(*) as total FROM usuario WHERE status = 1');
     // Consulta total de profissionais
-    const [totalProfissionais] = await conexao.promise().query('SELECT COUNT(*) as total FROM usuario WHERE profissional = 1');
+    const [totalProfissionais] = await conexao.promise().query('SELECT COUNT(*) as total FROM usuario WHERE profissional = 1 AND status = 1');
     // Consulta total de perguntas
     const [totalPerguntas] = await conexao.promise().query('SELECT COUNT(*) as total FROM pergunta');
     // Consulta total de respostas
@@ -478,17 +423,30 @@ router.get('/admin/estatisticas', verificarAdmin, async (req, res) => {
 // Rota para listar todos os usuários (apenas admin)
 router.get('/admin/usuarios', verificarAdmin, async (req, res) => {
   try {
-    // Query básica que funciona com qualquer estrutura de tabela
+    // Use os nomes corretos das colunas do banco
     const [rows] = await conexao.promise().query(`
-      SELECT id, nome, email, 
+      SELECT id, nome, email, senha,
              COALESCE(profissional, 0) as profissional,
-             COALESCE(tipo_usuario, 1) as tipo_usuario,
+             COALESCE(tipo_usuario, 0) as tipo_usuario,
+             COALESCE(status, 1) as status,
              'Data não disponível' as data_criacao
       FROM usuario 
       ORDER BY id DESC
     `);
     
-    res.status(200).json(rows);
+    // Mapeie para os nomes que o frontend espera
+    const usuariosFormatados = rows.map(usuario => ({
+      id: usuario.id,
+      nome: usuario.nome,
+      email: usuario.email,
+      senha: usuario.senha,
+      profissional: usuario.profissional,
+      tipo_usuario: usuario.tipo_usuario,
+      status: usuario.status,
+      data_criacao: usuario.data_criacao
+    }));
+    
+    res.status(200).json(usuariosFormatados);
   } catch (erro) {
     console.error('Erro ao buscar usuários:', erro);
     res.status(500).json({ 
