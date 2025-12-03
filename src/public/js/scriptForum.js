@@ -661,7 +661,7 @@ async function enviarPergunta() {
       }
     }
   } catch (error) {
-    console.error('❌ Erro ao enviar pergunta:', error);
+    console.error(' Erro ao enviar pergunta:', error);
     mostrarToast('Erro ao conectar com o servidor: ' + error.message, 'error');
   } finally {
     const submitBtn = document.querySelector('.question-area button');
