@@ -105,7 +105,7 @@ async function carregarEstatisticas() {
     }
 }
 
-// NOVA FUNÇÃO: Carrega todos os dados de uma vez
+//  Carrega todos os dados de uma vez
 async function carregarTudo() {
     try {
         const btn = document.querySelector('.btn-admin.primary.large');

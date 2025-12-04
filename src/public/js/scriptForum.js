@@ -328,7 +328,7 @@ function criarModalConfirmacao(mensagem, callback, tipo = 'exclusao') {
   return modal;
 }
 
-// === LOGOUT CORRIGIDO (MENSAGEM AMIGÁVEL) ===
+// === SAIDA ===
 
 // Processo de logout com confirmação
 async function logout() {
@@ -619,7 +619,7 @@ async function enviarPergunta() {
       formData.append('descricao', descricao);
       formData.append('anexo', arquivoSelecionado);
       
-      console.log('📤 Enviando pergunta com anexo...');
+      console.log(' Enviando pergunta com anexo...');
       
       const res = await fetch('/usuarios/pergunta', {
         method: 'POST',
@@ -641,7 +641,7 @@ async function enviarPergunta() {
       // Envio sem anexo (JSON normal)
       const body = JSON.stringify({ titulo, descricao });
       
-      console.log('📤 Enviando pergunta sem anexo...');
+      console.log('Enviando pergunta sem anexo...');
       
       const res = await fetch('/usuarios/pergunta', {
         method: 'POST',
